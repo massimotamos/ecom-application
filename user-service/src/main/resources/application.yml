@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: user-service
+  datasource:
+    url: ${USER_DB_URL:jdbc:postgresql://localhost:5432/userdb}
+    username: ${USER_DB_USERNAME:embarkx}
+    password: ${USER_DB_PASSWORD:embarkx}
+  jpa:
+    database: POSTGRESQL
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+
+server:
+  port: ${SERVER_PORT:8082}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+
+info:
+  app:
+    name: user-service
+    description: User management microservice
+    version: 1.0.0
