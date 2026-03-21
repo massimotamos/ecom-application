@@ -4,16 +4,9 @@ app:
 spring:
   application:
     name: user-service
-  datasource:
-    url: ${USER_DB_URL:jdbc:postgresql://${app.backend-host}:${app.postgres-port}/userdb}
-    username: ${USER_DB_USERNAME:embarkx}
-    password: ${USER_DB_PASSWORD:embarkx}
-  jpa:
-    database: POSTGRESQL
-    show-sql: true
-    hibernate:
-      ddl-auto: update
-    database-platform: org.hibernate.dialect.PostgreSQLDialect
+  mongodb:
+    uri: ${MONGODB_URI:mongodb://192.168.1.106:27017/userdb}
+    database: userdb
 
 server:
   port: ${SERVER_PORT:8082}
