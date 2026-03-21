@@ -5,7 +5,7 @@ spring:
   application:
     name: user-service
   mongodb:
-    uri: ${MONGODB_URI:mongodb://192.168.1.106:27017/userdb}
+    uri: ${MONGODB_URI:mongodb+srv://blupadmamax_db_user:<mypassword>>7@user-data.iobgqgn.mongodb.net/?appName=user-data}
     database: userdb
 
 server:
