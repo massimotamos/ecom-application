@@ -1,6 +1,10 @@
 app:
   backend-host: ${BACKEND_HOST:192.168.1.106}
   postgres-port: ${POSTGRES_PORT:5432}
+  product_service_ip: ${PRODUCT_SERVER_HOST:localhost}
+  product_service_port: ${PRODUCT_SERVER_PORT:8081}
+  user_service_ip: ${USER_SERVER_HOST:localhost}
+  user_service_port: ${USER_SERVER_PORT:8082}
 spring:
   application:
     name: order-service
@@ -20,9 +24,9 @@ server:
 
 services:
   product-service:
-    url: ${PRODUCT_SERVICE_URL:http://${info.app.product_service_ip}:${info.app.product_service_port}}
+    url: ${PRODUCT_SERVICE_URL:http://${app.product_service_ip}:${app.product_service_port}}
   user-service:
-    url: ${USER_SERVICE_URL:http://${info.app.user_service_ip}:${info.app.user_service_port}}
+    url: ${USER_SERVICE_URL:http://${app.user_service_ip}:${app.user_service_port}}
 
 management:
   endpoints:
@@ -35,9 +39,4 @@ info:
     name: order-service
     description: Order and cart microservice
     version: 1.0.0
-    backend-host: 192.168.1.106
-    postgres-port: 5432
-    product_service_ip: 192.168.1.106
-    product_service_port: 8081
-    user_service_ip: 192.168.1.106
-    user_service_port: 8082
+
