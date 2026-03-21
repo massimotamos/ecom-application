@@ -8,9 +8,11 @@ services:
       PGDATA: /data/postgres
     volumes:
       - postgres:/data/postgres
-      - ./init-multi-db.sql:/docker-entrypoint-initdb.d/init-multi-db.sql
+      - /home/tamosma/ecom-application/init-multi-db.sql:/docker-entrypoint-initdb.d/init-multi-db.sql:ro
     ports:
       - "5432:5432"
+    networks:
+      - backend
 
   product-service:
     build:
@@ -60,17 +62,31 @@ services:
       - postgres
       - product-service
       - user-service
+    networks:
+      - backend
+    restart: on-failure
 
   pgadmin:
     image: dpage/pgadmin4:latest
     container_name: ecom-pgadmin
     environment:
-      PGADMIN_DEFAULT_EMAIL: admin@local.test
-      PGADMIN_DEFAULT_PASSWORD: admin123
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL:-pgadmin4@pgadmin.org}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD:-admin}
+      PGADMIN_CONFIG_SERVER_MODE: 'False'
+    volumes:
+      - pgadmin:/var/lib/pgadmin
     ports:
-      - "5050:5050"
-    depends_on:
-      - postgres
+      - "5050:80"
+    networks:
+      - backend
+    restart: unless-stopped
+
+networks:
+  backend:
+    driver: bridge
+  loki:
+    driver: bridge
 
 volumes:
   postgres:
+  pgadmin:

@@ -1,8 +1,11 @@
+app:
+  backend-host: ${BACKEND_HOST:192.168.1.106}
+  postgres-port: ${POSTGRES_PORT:5432}
 spring:
   application:
     name: product-service
   datasource:
-    url: ${PRODUCT_DB_URL:jdbc:postgresql://localhost:5432/productdb}
+    url: ${PRODUCT_DB_URL:jdbc:postgresql://${app.backend-host}:${app.postgres-port}/productdb}
     username: ${PRODUCT_DB_USERNAME:embarkx}
     password: ${PRODUCT_DB_PASSWORD:embarkx}
   jpa:

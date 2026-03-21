@@ -1,8 +1,11 @@
+app:
+  backend-host: ${BACKEND_HOST:192.168.1.106}
+  postgres-port: ${POSTGRES_PORT:5432}
 spring:
   application:
     name: order-service
   datasource:
-    url: ${ORDER_DB_URL:jdbc:postgresql://localhost:5432/orderdb}
+    url: ${ORDER_DB_URL:jdbc:postgresql://${app.backend-host}:${app.postgres-port}/orderdb}
     username: ${ORDER_DB_USERNAME:embarkx}
     password: ${ORDER_DB_PASSWORD:embarkx}
   jpa:
@@ -17,9 +20,9 @@ server:
 
 services:
   product-service:
-    url: ${PRODUCT_SERVICE_URL:http://localhost:8081}
+    url: ${PRODUCT_SERVICE_URL:http://${info.app.product_service_ip}:${info.app.product_service_port}}
   user-service:
-    url: ${USER_SERVICE_URL:http://localhost:8082}
+    url: ${USER_SERVICE_URL:http://${info.app.user_service_ip}:${info.app.user_service_port}}
 
 management:
   endpoints:
@@ -32,3 +35,9 @@ info:
     name: order-service
     description: Order and cart microservice
     version: 1.0.0
+    backend-host: 192.168.1.106
+    postgres-port: 5432
+    product_service_ip: 192.168.1.106
+    product_service_port: 8081
+    user_service_ip: 192.168.1.106
+    user_service_port: 8082
