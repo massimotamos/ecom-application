@@ -30,11 +30,11 @@ public class UserService {
         return mapToResponse(userRepository.save(user));
     }
 
-    public Optional<UserResponse> fetchUser(Long id) {
+    public Optional<UserResponse> fetchUser(String id) {
         return userRepository.findById(id).map(this::mapToResponse);
     }
 
-    public Optional<UserResponse> updateUser(Long id, UserRequest request) {
+    public Optional<UserResponse> updateUser(String id, UserRequest request) {
         return userRepository.findById(id)
                 .map(existingUser -> {
                     updateUserFromRequest(existingUser, request);
