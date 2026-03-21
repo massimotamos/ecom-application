@@ -61,5 +61,16 @@ services:
       - product-service
       - user-service
 
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: ecom-pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@local.test
+      PGADMIN_DEFAULT_PASSWORD: admin123
+    ports:
+      - "5050:5050"
+    depends_on:
+      - postgres
+
 volumes:
   postgres:

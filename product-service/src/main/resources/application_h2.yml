@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: product-service
+  datasource:
+    url: ${ORDER_DB_URL:jdbc:h2:mem:orderdb}
+    driver-class-name: org.h2.Driver
+    username: ${ORDER_DB_USERNAME:sa}
+    password: ${ORDER_DB_PASSWORD:}
+  jpa:
+    database: H2
+    show-sql: true
+    hibernate:
+      ddl-auto: create
+    database-platform: org.hibernate.dialect.H2Dialect
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+server:
+  port: ${SERVER_PORT:8081}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+
+info:
+  app:
+    name: product-service
+    description: Product catalog microservice
+    version: 1.0.0
